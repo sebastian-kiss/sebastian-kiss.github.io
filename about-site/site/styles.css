@@ -23,22 +23,35 @@ body {
 }
 
 .theme-toggle {
-  display: inline-grid;
-  width: 2.5rem;
-  height: 2.5rem;
+  display: inline-flex;
+  min-height: 2.5rem;
   flex: none;
-  place-items: center;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.8rem;
   border: 1px solid rgb(var(--ink) / 0.2);
   border-radius: 9999px;
   background: rgb(var(--panel));
   color: rgb(var(--ink));
   cursor: pointer;
-  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+header > div {
+  justify-content: flex-end;
 }
 
 .theme-toggle:hover {
   border-color: rgb(var(--accent));
   color: rgb(var(--accent));
+  transform: translateY(-1px);
+}
+
+.theme-toggle:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .theme-toggle:focus-visible {
@@ -47,13 +60,19 @@ body {
 }
 
 .theme-icon {
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 1rem;
+  height: 1rem;
+  flex: none;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: transform 240ms ease;
+}
+
+.theme-toggle:hover .theme-icon {
+  transform: rotate(12deg);
 }
 
 .theme-icon-moon {
@@ -64,4 +83,49 @@ body {
 :root[data-theme="dark"] .theme-icon-moon,
 :root[data-theme="light"] .theme-icon-sun {
   display: none;
+}
+
+.bg-panel {
+  transition: background-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.bg-panel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 28px 60px -18px rgb(var(--accent) / 0.2);
+}
+
+main > section a,
+nav a {
+  transition: color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+main > section a:hover {
+  transform: translateY(-1px);
+}
+
+.motion-ready .motion-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.motion-ready .motion-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .motion-ready .motion-reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
